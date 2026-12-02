@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DreamHome - Find Your Dream Home</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+ <link rel="stylesheet" href="./src/Home.css">
+</head>
+
+<body>
+
+<div id="pageLoader"></div>
+<div id="pageLoaderOverlay"></div>
+
+<!-- ===== NAVBAR ===== -->
+
+ <nav class="navbar navbar-expand-lg fixed-top bg-white border-bottom shadow-sm py-3">
+    <div class="container">
+
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="./index.html">
+        <span class="rounded d-flex align-items-center justify-content-center" style="width:26px;height:26px;">
+          <i class="fas fa-home"></i>
+        </span>
+        DreamHome
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav center-links mb-3 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" href="./index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./src/OurProperties.html">All Properties</a>
+          </li>
+
+        </ul>
+
+        <div class="nav-actions d-flex flex-column flex-lg-row gap-2 mt-2 mt-lg-0">
+          <a href="./src/ContactUs.html" class="but my-color">Contact</a>
+          <a href="./src/AboutUs.html" class="but my-color">About Us</a>
+        </div>
+      </div>
+
+    </div>
+  </nav>
+
+<!-- ===== HERO ===== -->
+<section class="position-relative d-flex align-items-center" style="min-height:520px;background:url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=800&auto=format&fit=crop') center/cover no-repeat;">
+  <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-75"></div>
+  <div class="container position-relative py-5" style="z-index:1;">
+    <p class="gold fw-semibold text-uppercase mb-2 hero-eyebrow" style="letter-spacing:.05em;">FIND YOUR</p>
+    <h1 class="fw-bold text-white mb-3 hero-title" style="font-size:clamp(2rem,4vw,3.25rem); line-height:1.15;">Dream Home<br/>With Us</h1>
+    <p class="text-light mb-4 hero-text" style="max-width:420px;">Discover the perfect property that fits your lifestyle from our wide range of premium listings.</p>
+
+    <div class="d-flex flex-row align-items-start gap-3 hero-actions">
+
+      <a href="#featured" class="Exp btn-sm fw-bold px-2 py-2 rounded-1">Explore Properties <i class="fas fa-arrow-right ms-1"></i></a>
+
+      <a href="./src/ContactUs.html" class="btn btn-outline-light btn-sm fw-semibold px-2 py-2 rounded-1">Contact an Agent <i class="fas fa-phone ms-1"></i></a>
+    </div>
+  </div>
+</section>
+
+  <!-- ===== Filter Card ===== -->
+<div class="container">
+  <div class="filter-card form">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+      <h5>Find Your Dream Property</h5>
+      <span class="reset-link" id="resetFilters"><i class="bi bi-arrow-counterclockwise"></i> Reset Filters</span>
+    </div>
+    <div class="row g-3 align-items-end">
+      <div class="col-6 col-md-2">
+        <label>Location</label>
+        <select class="form-select" id="filterLocation">
+          <option value="">All Locations</option>
+          <option value="New Cairo">New Cairo</option>
+          <option value="Sheikh Zayed">Sheikh Zayed</option>
+        </select>
+      </div>
+      <div class="col-6 col-md-2">
+        <label>Property Type</label>
+        <select class="form-select" id="filterType">
+          <option value="">All Types</option>
+          <option value="Villa">Villa</option>
+          <option value="Apartment">Apartment</option>
+          <option value="House">House</option>
+        </select>
+      </div>
+      <div class="col-6 col-md-3">
+        <label>Price Range</label>
+        <select class="form-select" id="filterPrice">
+          <option value="">Any Price</option>
+          <option value="under">Under $400,000</option>
+          <option value="above">Above $400,000</option>
+        </select>
+      </div>
+      <div class="col-6 col-md-2">
+        <label>Property Status</label>
+        <select class="form-select" id="filterStatus">
+          <option value="">All Status</option>
+          <option value="For Sale">For Sale</option>
+          <option value="For Rent">For Rent</option>
+        </select>
+      </div>
+      <div class="col-12 col-md-3">
+
+        <button class="search w-100" id="searchBtn">Search Properties <i class="bi bi-search"></i></button>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FEATURED PROPERTIES ===== -->
+<section class="py-5" id="featured">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-start mb-4 flex-wrap gap-3">
+      <div>
+        <p class="gold fw-bold text-uppercase small mb-1" style="letter-spacing:.12em;">FEATURED PROPERTIES</p>
+        <h2 class="fw-bold mb-1" style="font-size:clamp(1.5rem,3vw,2rem);">Featured Properties</h2>
+        <p class="text-secondary mb-0">Explore our handpicked selection of the best properties available.</p>
+      </div>
+      <a href="./src/OurProperties.html" class="but my-color align-self-center py-2 page-link-loader">View All Properties <i class="fas fa-arrow-right ms-1"></i></a>
+    </div>
+
+    <div class="row g-4 featured-row" id="featuredRow">
+      <!-- filled by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY CHOOSE US ===== -->
+<section class="py-5">
+
+  <div class="container text-center flex align-items-center justify-content-center">
+
+    <p class="gold fw-bold text-uppercase small mb-1" style="letter-spacing:.12em">Why Choose Us</p>
+
+    <h2 class="fw-bold mb-2">Why Choose Us</h2>
+
+    <hr class="bg-gold border-0 mx-auto mb-5" style="width:40px;height:3px;opacity:1;"/>
+
+    <div class="row gap-5 d-flex justify-content-center">
+
+      <div class="col-6 col-12 col-md-3">
+        <div class="my-color rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3 icon-hover" style="width:72px;height:72px;">
+          <i class="fas fa-home text-white fs-4"></i>
+        </div>
+        <h5 class="fw-bold mb-2">Property Variety</h5>
+        <p class="text-secondary small">We offer a wide selection of properties to suit every need and budget.</p>
+      </div>
+
+      <div class="col-6 col-12 col-md-3">
+        <div class="my-color rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3 icon-hover" style="width:72px;height:72px;">
+          <i class="fas fa-shield-alt text-white fs-4"></i>
+        </div>
+        <h5 class="fw-bold mb-2">Trusted &amp; Secure</h5>
+        <p class="text-secondary small">Your privacy and security are our top priority. We ensure safe transactions.</p>
+      </div>
+
+      <div class="col-6 col-12 col-md-3">
+        <div class="my-color rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3 icon-hover" style="width:72px;height:72px;">
+          <i class="fas fa-headset text-white fs-4"></i>
+        </div>
+        <h5 class="fw-bold mb-2">24/7 Support</h5>
+        <p class="text-secondary small">We're always here to assist you anytime, anywhere.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <p class="gold fw-bold text-uppercase small mb-1" style="letter-spacing:.12em;">TESTIMONIALS</p>
+      <h2 class="fw-bold mb-2">What Our Clients Say</h2>
+      <hr class="bg-gold border-0 mx-auto" style="width:40px;height:3px;opacity:1;"/>
+    </div>
+
+    <div class="row g-4 mb-4 testi-row">
+
+      <div class="col-md-4">
+        <div class="border rounded-4 p-3 h-100 testi-card">
+          <div class="gold mb-1" style="font-size:2.5rem;font-family:Georgia,serif;line-height:1;">"</div>
+          <p class="mb-4 small">DreamHome made finding my dream home a smooth and enjoyable experience. Highly recommended!</p>
+          <div class="d-flex align-items-center gap-3">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" class="rounded-circle" style="width:44px;height:44px;object-fit:cover;" alt="Ahmed Mohamed"/>
+            <div>
+              <p class="fw-bold mb-0">Ahmed Mohamed</p>
+              <p class="text-secondary small mb-0">Homeowner</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="border rounded-4 p-3 h-100 testi-card">
+          <div class="gold mb-1" style="font-size:2.5rem;font-family:Georgia,serif;line-height:1;">"</div>
+          <p class="mb-4 small">The team was professional, helpful, and guided me through every step of the process.</p>
+          <div class="d-flex align-items-center gap-3">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" class="rounded-circle" style="width:44px;height:44px;object-fit:cover;" alt="Sara Ali"/>
+            <div>
+              <p class="fw-bold mb-0">Sara Ali</p>
+              <p class="text-secondary small mb-0">Investor</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="border rounded-4 p-3 h-100 testi-card">
+          <div class="gold mb-1" style="font-size:2.5rem;font-family:Georgia,serif;line-height:1;">"</div>
+          <p class="mb-4 small">I found the perfect apartment through DreamHome. Great service and support!</p>
+          <div class="d-flex align-items-center gap-3">
+            <img src="https://randomuser.me/api/portraits/men/55.jpg" class="rounded-circle" style="width:44px;height:44px;object-fit:cover;" alt="Omar Hassan"/>
+            <div>
+              <p class="fw-bold mb-0">Omar Hassan</p>
+              <p class="text-secondary small mb-0">Tenant</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+  <!-- Footer -->
+  <footer class="my-color text-white pt-5">
+    <div class="container">
+
+      <div class="row g-4">
+
+        <!-- Brand -->
+        <div class="col-lg-3 col-md-6">
+
+          <div class="d-flex align-items-center gap-2 fw-bold fs-5 mb-3">
+
+            <span class="bg-gold rounded d-flex align-items-center justify-content-center"
+              style="width: 34px; height: 34px;">
+              <i class="bi bi-house-fill text-white small"></i>
+            </span>
+
+            DreamHome
+          </div>
+
+          <p class="text-secondary small mb-3" style="max-width: 240px;">
+            We help you find the perfect property that fits your lifestyle and budget.
+          </p>
+
+          <div class="d-flex gap-2">
+
+            <a href="#"
+              class="rounded-1 border icon-hover d-flex align-items-center justify-content-center text-secondary"
+              style="width: 34px; height: 34px;" aria-label="Facebook">
+              <i class="bi bi-facebook"></i>
+            </a>
+
+            <a href="#"
+              class="rounded-1 border icon-hover d-flex align-items-center justify-content-center text-secondary"
+              style="width: 34px; height: 34px;" aria-label="Twitter">
+              <i class="bi bi-twitter-x"></i>
+            </a>
+
+            <a href="#"
+              class="rounded-1 border icon-hover d-flex align-items-center justify-content-center text-secondary"
+              style="width: 34px; height: 34px;" aria-label="Instagram">
+              <i class="bi bi-instagram"></i>
+            </a>
+
+            <a href="#"
+              class="rounded-1 border icon-hover d-flex align-items-center justify-content-center text-secondary"
+              style="width: 34px; height: 34px;" aria-label="LinkedIn">
+              <i class="bi bi-linkedin"></i>
+            </a>
+
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="col-lg-2 col-md-6 col-6">
+
+          <h6 class="fw-bold mb-3">Quick Links</h6>
+
+          <ul class="list-unstyled">
+
+            <li class="mb-2">
+              <a href="./index.html" class="link text-secondary text-decoration-none">
+                <i class="bi bi-chevron-right gold small me-1"></i>
+                Home
+              </a>
+            </li>
+
+            <li class="mb-2">
+              <a href="./src/AboutUs.html" class="link text-secondary text-decoration-none">
+                <i class="bi bi-chevron-right gold small me-1"></i>
+                About Us
+              </a>
+            </li>
+
+            <li class="mb-2">
+              <a href="./src/OurProperties.html" class="link text-secondary text-decoration-none">
+                <i class="bi bi-chevron-right gold small me-1"></i>
+                Properties
+              </a>
+            </li>
+
+            <li class="mb-2">
+              <a href="./src/ContactUs.html" class="link text-secondary text-decoration-none">
+                <i class="bi bi-chevron-right gold small me-1"></i>
+                Contact
+              </a>
+            </li>
+
+          </ul>
+        </div>
+
+        <!-- Popular Cities -->
+        <div class="col-lg-2 col-md-6 col-6">
+
+          <h6 class="fw-bold mb-3">Popular Cities</h6>
+
+          <ul class="list-unstyled">
+
+            <li class="mb-2">
+              <a href="#" class="link text-secondary text-decoration-none">
+                <i class="bi bi-chevron-right gold small me-1"></i>
+                New Cairo
+              </a>
+            </li>
+
+            <li class="mb-2">
+              <a href="#" class="link text-secondary text-decoration-none">
+                <i class="bi bi-chevron-right gold small me-1"></i>
+                Zamalek
+              </a>
+            </li>
+
+            <li class="mb-2">
+              <a href="#" class="link text-secondary text-decoration-none">
+                <i class="bi bi-chevron-right gold small me-1"></i>
+                Sheikh Zayed
+              </a>
+            </li>
+
+            <li class="mb-2">
+              <a href="#" class="link text-secondary text-decoration-none">
+                <i class="bi bi-chevron-right gold small me-1"></i>
+                6th of October
+              </a>
+            </li>
+
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="col-lg-5 col-md-6">
+          <h6 class="fw-bold mb-3">Newsletter</h6>
+          <p class="text-secondary small mb-3">Subscribe to get the latest property updates and offers.</p>
+
+          <div class="input-group">
+            <input type="email" class="bg-white text-dark" placeholder="Enter your email" aria-label="Enter your email">
+            <button class="bt bg-gold" type="button" aria-label="Subscribe">
+              <i class="bi bi-send-fill"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Copyright -->
+      <div class="d-flex justify-content-center align-items-center flex-wrap gap-2 border-top border-secondary mt-5 py-3">
+
+        <p class="text-secondary small mb-0">
+          Designed & Developed by Mina Morcos
+        </p>
+
+      </div>
+
+    </div>
+  </footer>
+
+<!-- ===== SCRIPTS ===== -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script type="module" src="./src/main.js"></script>
+
+</body>
+</html>

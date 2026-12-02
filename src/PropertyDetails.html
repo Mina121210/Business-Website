@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DreamHome - Property Details</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <!-- Page CSS -->
+  <link rel="stylesheet" href="PropertyDetails.css">
+</head>
+
+<body>
+
+  <!-- Page Loader -->
+  <div id="pageLoader"></div>
+  <div id="pageLoaderOverlay"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top bg-white border-bottom shadow-sm py-3">
+    <div class="container">
+
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="../index.html">
+        <span class="rounded d-flex align-items-center justify-content-center" style="width: 26px; height: 26px;">
+          <i class="fas fa-home"></i>
+        </span>
+
+        DreamHome
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+
+        <ul class="navbar-nav center-links mb-3 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" href="../index.html">Home</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="OurProperties.html">All Properties</a>
+          </li>
+        </ul>
+
+        <div class="nav-actions d-flex flex-column flex-lg-row gap-2 mt-2 mt-lg-0">
+          <a href="ContactUs.html" class="but my-color">Contact</a>
+          <a href="AboutUs.html" class="but my-color">About Us</a>
+        </div>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- Property Header -->
+  <section class="page-header">
+    <div class="container">
+
+      <div class="breadcrumb-row">
+        <a href="../index.html">Home</a>
+
+        <span class="sep">&gt;</span>
+
+        <a href="OurProperties.html" id="backToProperties">Properties</a>
+
+        <span class="sep">&gt;</span>
+
+        <span class="current" id="bcTitle">PropertyDetails</span>
+      </div>
+
+      <h1 id="propTitle">Property Title</h1>
+
+      <div class="loc">
+        <i class="bi bi-geo-alt-fill"></i>
+        <span id="propLoc">Location</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Property Gallery -->
+  <section class="container gallery-wrap">
+    <div class="row g-2" id="galleryRow"></div>
+  </section>
+
+  <!-- Property Content -->
+  <main class="container my-5">
+
+    <div class="row g-4">
+      <div class="col-12">
+
+        <!-- Quick Overview -->
+        <div class="content-card">
+
+          <h4>Quick Overview</h4>
+
+          <div class="quick-stats">
+
+            <div class="stat-box">
+              <i class="bi bi-rulers"></i>
+              <div class="val" id="statBeds">-</div>
+              <div class="lbl">Bedrooms</div>
+            </div>
+
+            <div class="stat-box">
+              <i class="bi bi-droplet"></i>
+              <div class="val" id="statBaths">-</div>
+              <div class="lbl">Bathrooms</div>
+            </div>
+
+            <div class="stat-box">
+              <i class="bi bi-aspect-ratio"></i>
+              <div class="val" id="statArea">-</div>
+              <div class="lbl">Area</div>
+            </div>
+
+            <div class="stat-box">
+              <i class="bi bi-buildings"></i>
+              <div class="val" id="statType">-</div>
+              <div class="lbl">Type</div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="content-card">
+
+          <h4>Description</h4>
+
+          <p id="propDesc">Description goes here.</p>
+
+        </div>
+
+        <!-- Amenities -->
+        <div class="content-card">
+
+          <h4>Amenities</h4>
+
+          <ul class="amenities-list" id="amenitiesList"></ul>
+
+        </div>
+
+        <!-- Contact Button -->
+        <div class="text-center">
+          <a href="ContactUs.html" class="btn-contact-cta d-inline-block text-decoration-none"
+            style="max-width: 280px;">
+            <i class="bi bi-chat-dots-fill"></i>
+            Contact Us
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+<!-- Footer -->
+<footer class="my-color text-white pt-5">
+  <div class="container">
+
+    <div class="row g-4">
+
+      <!-- Brand -->
+      <div class="col-lg-3 col-md-6">
+
+        <div class="d-flex align-items-center gap-2 fw-bold fs-5 mb-3">
+
+          <span class="bg-gold rounded d-flex align-items-center justify-content-center"
+            style="width: 34px; height: 34px;">
+            <i class="bi bi-house-fill text-white small"></i>
+          </span>
+
+          DreamHome
+        </div>
+
+        <p class="text-secondary small mb-3" style="max-width: 240px;">
+          We help you find the perfect property that fits your lifestyle and budget.
+        </p>
+
+        <div class="d-flex gap-2">
+
+          <a href="#"
+            class="rounded-1 border icon-hover d-flex align-items-center justify-content-center text-secondary"
+            style="width: 34px; height: 34px;" aria-label="Facebook">
+            <i class="bi bi-facebook"></i>
+          </a>
+
+          <a href="#"
+            class="rounded-1 border icon-hover d-flex align-items-center justify-content-center text-secondary"
+            style="width: 34px; height: 34px;" aria-label="Twitter">
+            <i class="bi bi-twitter-x"></i>
+          </a>
+
+          <a href="#"
+            class="rounded-1 border icon-hover d-flex align-items-center justify-content-center text-secondary"
+            style="width: 34px; height: 34px;" aria-label="Instagram">
+            <i class="bi bi-instagram"></i>
+          </a>
+
+          <a href="#"
+            class="rounded-1 border icon-hover d-flex align-items-center justify-content-center text-secondary"
+            style="width: 34px; height: 34px;" aria-label="LinkedIn">
+            <i class="bi bi-linkedin"></i>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-lg-2 col-md-6 col-6">
+
+        <h6 class="fw-bold mb-3">Quick Links</h6>
+
+        <ul class="list-unstyled">
+
+          <li class="mb-2">
+            <a href="../index.html" class="link text-secondary text-decoration-none">
+              <i class="bi bi-chevron-right gold small me-1"></i>
+              Home
+            </a>
+          </li>
+
+          <li class="mb-2">
+            <a href="AboutUs.html" class="link text-secondary text-decoration-none">
+              <i class="bi bi-chevron-right gold small me-1"></i>
+              About Us
+            </a>
+          </li>
+
+          <li class="mb-2">
+            <a href="OurProperties.html" class="link text-secondary text-decoration-none">
+              <i class="bi bi-chevron-right gold small me-1"></i>
+              Properties
+            </a>
+          </li>
+
+          <li class="mb-2">
+            <a href="ContactUs.html" class="link text-secondary text-decoration-none">
+              <i class="bi bi-chevron-right gold small me-1"></i>
+              Contact
+            </a>
+          </li>
+
+        </ul>
+      </div>
+
+      <!-- Popular Cities -->
+      <div class="col-lg-2 col-md-6 col-6">
+
+        <h6 class="fw-bold mb-3">Popular Cities</h6>
+
+        <ul class="list-unstyled">
+
+          <li class="mb-2">
+            <a href="#" class="link text-secondary text-decoration-none">
+              <i class="bi bi-chevron-right gold small me-1"></i>
+              New Cairo
+            </a>
+          </li>
+
+          <li class="mb-2">
+            <a href="#" class="link text-secondary text-decoration-none">
+              <i class="bi bi-chevron-right gold small me-1"></i>
+              Zamalek
+            </a>
+          </li>
+
+          <li class="mb-2">
+            <a href="#" class="link text-secondary text-decoration-none">
+              <i class="bi bi-chevron-right gold small me-1"></i>
+              Sheikh Zayed
+            </a>
+          </li>
+
+          <li class="mb-2">
+            <a href="#" class="link text-secondary text-decoration-none">
+              <i class="bi bi-chevron-right gold small me-1"></i>
+              6th of October
+            </a>
+          </li>
+
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="col-lg-5 col-md-6">
+        <h6 class="fw-bold mb-3">Newsletter</h6>
+        <p class="text-secondary small mb-3">Subscribe to get the latest property updates and offers.</p>
+
+        <div class="input-group">
+          <input type="email" class="bg-white text-dark" placeholder="Enter your email" aria-label="Enter your email">
+          <button class="bt bg-gold" type="button" aria-label="Subscribe">
+            <i class="bi bi-send-fill"></i>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Copyright -->
+    <div class="d-flex justify-content-center align-items-center flex-wrap gap-2 border-top border-secondary mt-5 py-3">
+
+      <p class="text-secondary small mb-0">
+        Designed & Developed by Mina Morcos
+      </p>
+
+    </div>
+
+  </div>
+</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script type="module" src="./PropertyDetails.js"></script>
+
+</body>
+</html>

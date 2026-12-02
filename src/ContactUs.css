@@ -1,0 +1,335 @@
+:root {
+  --navy: #0c2340;
+  --orange: #eda849;
+  --orange-dark: #e0922a;
+  --text-muted: #6b7785;
+  --input-border: #dde1ec;
+  --input-background: #f8f9fc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Typography */
+
+h1,
+h2,
+h3,
+h4,
+.brand,
+.btn {
+  font-family: "Poppins", sans-serif;
+}
+
+/* Form Inputs */
+
+.form-floating > .form-control {
+  height: auto;
+  padding: 1rem 0.9rem;
+  border: 1.5px solid var(--input-border);
+  border-radius: 8px;
+  background-color: var(--input-background);
+  font-family: "Inter", sans-serif;
+  font-size: 0.93rem;
+}
+
+.form-floating > .form-control:focus {
+  border-color: var(--orange);
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(235, 163, 37, 0.15);
+}
+
+.form-floating > label {
+  padding: 0.9rem;
+  color: #8a93b0;
+  font-size: 0.88rem;
+}
+
+.form-floating > textarea.form-control {
+  min-height: 130px;
+}
+
+/* Navbar */
+
+.navbar .nav-link {
+  position: relative;
+  padding-bottom: 0.6rem;
+  color: #212529;
+  font-weight: 700;
+  transition: color 0.25s ease;
+}
+
+.navbar .nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--orange);
+  transition: width 0.3s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: var(--orange);
+}
+
+.navbar .nav-link:hover::after,
+.navbar .nav-link.active::after {
+  width: 100%;
+}
+
+@media (min-width: 992px) {
+  .navbar .container {
+    position: relative;
+  }
+
+  #mainNav {
+    display: flex !important;
+    flex-basis: auto;
+    align-items: center;
+  }
+
+  .navbar-nav.center-links {
+    position: absolute;
+    left: 50%;
+    margin: 0;
+    transform: translateX(-50%);
+  }
+
+  .nav-actions {
+    margin-left: auto;
+  }
+}
+
+/* Hero Section */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 160px;
+  margin-top: 72px;
+  color: #fff;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(8, 20, 38, 0.75),
+      rgba(8, 20, 38, 0.82)
+    ),
+    url("https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1600&auto=format&fit=crop")
+      center / cover no-repeat;
+}
+
+.hero .breadcrumb-row {
+  margin-bottom: 5px;
+  color: #cbd5e1;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.hero .breadcrumb-row a {
+  color: #cbd5e1;
+  text-decoration: none;
+}
+.hero .breadcrumb-row a:hover{
+  color: var(--orange);
+}
+.hero .breadcrumb-row .sep {
+  margin: 0 6px;
+  color: var(--orange);
+}
+
+.hero .breadcrumb-row .current {
+  color: var(--orange);
+}
+
+.hero h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+}
+
+.hero p {
+  margin: 0;
+  color: #d7dee6;
+  font-size: 0.9rem;
+}
+
+/* Contact Form Card */
+
+.form-card {
+  padding: 2.2rem;
+  border-radius: 0;
+  background-color: #fff;
+  box-shadow: 0 8px 40px rgba(13, 27, 62, 0.1);
+}
+
+/* Villa Image */
+
+.villa-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  border-radius: 0 0 11px 11px;
+  object-fit: cover;
+}
+
+/* Map */
+
+.map-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  border: 0;
+  border-radius: 0;
+  filter: saturate(0.85);
+}
+
+/* Colors */
+
+.my-color {
+  background-color: var(--navy);
+  color: #fff;
+}
+
+.gold {
+  color: var(--orange);
+}
+
+.bg-gold {
+  background-color: var(--orange);
+}
+
+/* Icon Hover */
+
+.icon-hover {
+  text-decoration: none;
+}
+
+.icon-hover:hover {
+  border-color: var(--orange);
+  background-color: var(--orange);
+  box-shadow: 0 0 2px 1px var(--orange);
+}
+
+/* Buttons */
+
+.btn {
+  border-radius: 2px;
+  transition: transform 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.9);
+}
+
+.but,
+.bt {
+  padding: 10px;
+  border: none;
+  border-radius: 2px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.but {
+  background-color: var(--navy);
+}
+
+.bt {
+  background-color: var(--orange);
+}
+
+.but:active,
+.bt:active {
+  transform: scale(0.8);
+}
+
+/* Inputs */
+
+input {
+  width: 250px;
+  padding-left: 10px;
+  border: none;
+  border-radius: 2px;
+}
+
+input:focus {
+  border: none;
+  outline: none;
+}
+
+.link:hover{
+ color:#eda849 !important;
+}
+
+/* Page Loader */
+
+#pageLoader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99999;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--orange), var(--orange-dark));
+  box-shadow: 0 0 8px rgba(237, 168, 73, 0.6);
+  transition: width 0.2s ease;
+}
+
+#pageLoader.active {
+  width: 90%;
+  transition: width 1.8s ease;
+}
+
+#pageLoader.done {
+  width: 100%;
+  transition: width 0.2s ease;
+}
+
+#pageLoaderOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  display: none;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+#pageLoaderOverlay.show {
+  display: block;
+}
+
+/* Responsive */
+@media (max-width: 575px) {
+  .btn-submit {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .form-card {
+    padding: 1.4rem;
+  }
+
+  .villa-img,
+  .map-frame {
+    min-height: 220px;
+  }
+  .hero {
+    min-height: 230px;
+  }
+}
